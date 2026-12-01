@@ -82,5 +82,10 @@ fetch('https://api.github.com/users/Dana-codeExplorer/repos')
   .catch((error) => {
     console.error('Fetch error', error);
   });
-   
   
+  // *****hamburger menu**
+  // const hamburgerMenu = document.querySelector('.hamburger')
+  // const navbar = document.querySelector('.nav')
+  // menubar.addEventListener('click', =>{
+  //   navbar.classList.toggle('show');
+  // })

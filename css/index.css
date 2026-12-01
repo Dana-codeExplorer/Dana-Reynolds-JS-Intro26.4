@@ -88,6 +88,7 @@ h1 {
   color: var(--primary-color);  
   font-size: clamp(2rem, 5vw, 3.5rem); 
 }
+/* navigation******** */
 .nav {
   display: flex;
   justify-content: center;
@@ -121,7 +122,13 @@ h1 {
 .nav-item .delicious-handrawn-regular:hover {
   color: var(--secondary-color);
 }
-
+.hamburger{
+  font-size:1.5rem;
+  cursor: pointer;
+  font-weight: bold;
+  display:none;
+}
+ /*main *************** */
 main {
   background-color: var(--main-background-color);
   backdrop-filter: blur(2px);
@@ -159,7 +166,7 @@ main {
   opacity: 1;
 }
 img {
-  max-width: 100%;
+  max-width: 50%;
   height: auto;
   margin-left: auto;
   margin-right: auto;
@@ -424,8 +431,17 @@ button {
   border: 3px solid var(--primary-color);
   padding: 0.5rem;
 }
-@media (max-width: 768px) {
-  
+
+@media (max-width: 425px) {
+  .nav ul{
+    display:none;
+  }
+@media (min-width: 425px){
+  .nav .hamburger{
+  display:none;
+}
+}
+
   .c-link a {
     margin-left: 1rem;
     margin-right: 0%;

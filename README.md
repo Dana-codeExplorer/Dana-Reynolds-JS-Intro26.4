@@ -28,7 +28,7 @@ Once inside the app, you will see my name with a navigation bar directly below i
 - **Section 7 (Messages):** A display board where you and I can view the messages that have been left.
 ## Add On Features:
 ### DarkMode:Information gotten from Youtube video "Coding2Go" series July 28,2024 titled "Create Dark Mode Switch with HTML, CSS, and Javascript". 
-### Hambuger Navigation Bar for Smaller screens gotten from YouTube video series "PureCode" entitled "Responsive Navigation Menu Bar + Hamburger Menu Toggle -Only with CSS"                                                                                       
+### Hambuger Navigation Bar for Smaller screens gotten from YouTube video series " " titled " "                                                                                       
 
 ### The Cat API App
 
