@@ -4,7 +4,7 @@ const footer = document.createElement('footer');
 const copyright = document.createElement('p');
 const name = 'Dana Reynolds';
 copyright.innerHTML = `&copy; ${thisYear} ${name} Portfolio. All rights reserved.`;
-footer.style.color = 'rgb(15, 15, 83)';
+footer.style.color = 'var(--primary-color)';
 footer.appendChild(copyright);
 const scriptTag = document.querySelector("script[src='js/index.js']");
 scriptTag.before(footer);
@@ -21,7 +21,7 @@ for (let i = 0; i < skills.length; i++) {
   const skill = document.createElement('li');
   skill.innerText = skills[i];
   skill.style.backgroundColor =
-    i % 2 == 0 ? 'rgba(250, 244, 201, 0.77)' : 'rgba(60, 171, 158, 0.5)';
+    i % 2 == 0 ? 'var(--form-background-color)' : 'var(--main-background-color)';
   skill.setAttribute('class', 'skill');
   skillsList.appendChild(skill);
 }

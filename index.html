@@ -19,6 +19,10 @@
     />
   </head>
   <body>
+    <button id="dark-mode-toggle">
+        <img src="./images/dark_mode_24dp_EFEFEF_FILL1_wght400_GRAD0_opsz24.svg" alt="moon icon" width="30" height="30" />
+        <img src="./images/light_mode_24dp_EFEFEF_FILL1_wght400_GRAD0_opsz24.svg" alt="sun icon" width="30" height="30" />
+    </button>
     <header class="header-container">
       <h1>Dana A. Reynolds</h1>
       <nav class="nav">
@@ -100,17 +104,20 @@
     </header>
 
     <main>
-      <div class="image-container">
-        <p class="unicode-arrow">
+      <div class="containerBox">
+        <div class="reveal-text">
+          <p class="unicode-arrow">
           Welcome to <span style="color: rgb(160, 79, 49)">my</span> portfolio
-        </p>
-        <img
-          class="reveal-image fluid-img"
-          src="./images/headshot.jpg"
-          alt="an image of Dana Reynolds"
-          width="220"
-          height="300"
-        />
+          </p>
+        </div>
+        <div class="image-container">
+          <img
+            class="reveal-image fluid-img"
+            src="./images/headshot.jpg"
+            alt="an image of Dana Reynolds"
+            width="220"
+            height="300"
+          />
       </div>
       <section id="About">
         <h2>About</h2>
@@ -249,6 +256,8 @@
         <ul id="messages-list"></ul>
       </section>
     </main>
+    <script src="js/darkmode.js" defer></script>
     <script src="js/index.js"></script>
+    
   </body>
 </html>

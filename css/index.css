@@ -1,36 +1,92 @@
+:root {
+  --primary-color: rgb(16, 16, 87);
+  --secondary-color: rgb(160, 79, 49);
+  --background-color: rgba(127, 255, 227, 0.038);
+  --header-background-color: rgba(127, 255, 227, 0.936);
+  --main-background-color: rgba(127, 255, 227, 0.846);
+  --booking-background-color: rgba(53, 228, 190, 0.548);
+  --teach-background-color: rgba(6, 237, 245, 0.548);
+  --experience-background-color: rgba(142, 192, 181, 0.548);
+  --form-background-color: rgba(250, 244, 201, 0.77);
+  --project-background-color: rgba(250, 244, 201, 0.592);
+  --gradient-background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb);
+}
+.darkmode {
+  --primary-color: #95f2de;
+  --secondary-color:white;
+  --background-color: rgb(2, 2, 14);
+  --header-background-color:rgb(3, 23, 19);
+  --main-background-color: rgb(1, 1, 11);
+  --booking-background-color: rgba(52, 11, 11, 0.8);
+  --teach-background-color: rgba(0, 0, 0, 0.8);
+  --experience-background-color: rgba(15, 9, 9, 0.8);
+  --form-background-color: rgb(11, 0, 0);
+  --project-background-color: rgba(6, 6, 5, 0.592);
+  --gradient-background: linear-gradient(45deg, #1b0102, #181101, #000b0d);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+
 }
+
+#dark-mode-toggle {
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  width: 50px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1001; 
+}
+
+#dark-mode-toggle img:last-child {
+  display: none;
+}
+.darkmode #dark-mode-toggle img:first-child {
+  display: none;
+}
+.darkmode #dark-mode-toggle img:last-child {
+  display: block;
+}
+
+
 html {
-  background-image: url('../images/sea.webp'); /* 1.change background color */
+  background-image: url('../images/sea.webp'); 
   background-repeat: no-repeat;
   background-size: cover;
 }
 body {
-  background-color: rgba(127, 255, 227, 0.038);
-  padding: 1rem;
+  background-color: var(--background-color);
+}
+body.darkmode{
+  background-color: var(--background-color);
 }
 
 .header-container {
-  /* 19. sticky header */
   position: sticky;
   top: 0px;
   z-index: 1000;
 }
 
 h1 {
-  background-color: rgba(127, 255, 227, 0.936);
-  font-family: 'Fredericka the Great', arial; /* 7.transform name style*/
+  background-color: var(--main-background-color);
+  font-family: 'Fredericka the Great', arial; 
   text-align: center;
   padding: 0.5rem;
-  margin-right: auto;
-  margin-left: auto;
+  margin-right: 15%;
+  margin-left: 15%;
   border-radius: 10px;
-  border: 2px solid rgb(15, 15, 83);
-  color: rgb(15, 15, 83); /* 2.change default color */
-  font-size: clamp(2rem, 5vw, 3.5rem); /* 6.change default font size */
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);  
+  font-size: clamp(2rem, 5vw, 3.5rem); 
 }
 .nav {
   display: flex;
@@ -50,14 +106,12 @@ h1 {
 .nav-item .delicious-handrawn-regular {
   display: inline-block;
   white-space: nowrap;
-  /* keeps multiple words on one line */
-  background-color: rgba(127, 255, 227);
+  background-color: var(--main-background-color);
   border-radius: 5px;
   padding: 6px 12px;
-  /* adds horizontal padding */
-  border: 1px solid rgb(15, 15, 83);
+  border: 1px solid var(--primary-color);
   text-decoration: none;
-  color: rgb(15, 15, 83);
+  color: var(--primary-color);
   font-size: 1.2rem;
   font-family: 'Delicious Handrawn', cursive; /* 3.customize font */
   font-weight: 400;
@@ -65,28 +119,29 @@ h1 {
   transition: color 0.3s ease-in-out;
 }
 .nav-item .delicious-handrawn-regular:hover {
-  color: rgb(160, 79, 49);
+  color: var(--secondary-color);
 }
 
 main {
-  background-color: rgba(127, 255, 227, 0.548);
+  background-color: var(--main-background-color);
   backdrop-filter: blur(2px);
   border-radius: 10px;
   padding-right: 2rem;
   padding-left: 2rem;
   padding-top: 1rem;
-  color: rgb(15, 15, 83);
+  color: var(--primary-color);
 }
-.arrow-text {
-  font-size: clamp(1.5rem, 1.5vw, 2.5rem);
+
+.reveal-text .arrow-text {
+  font-size: clamp(2.5rem, 2.5vw, 3.5rem);
   font-weight: 700;
   text-align: center;
   margin-bottom: 1rem;
 }
 
-.unicode-arrow::after {
+.reveal-text .unicode-arrow::after {
   content: '➔ ';
-  color: navy;
+  color: var(--primary-color);
   margin-right: 8px;
 }
 
@@ -106,11 +161,10 @@ main {
 img {
   max-width: 100%;
   height: auto;
-  display: block;
   margin-left: auto;
   margin-right: auto;
-  border-radius: 50%;
-  border: 4px solid rgb(15, 15, 83);
+  border-radius: 54%;
+  border: 4px solid var(--primary-color);
 }
 section {
   margin-bottom: 0.5rem;
@@ -135,8 +189,8 @@ p {
   padding: 1rem;
 }
 #Experience h2 {
-  text-align: center; /* 5.change alignment on section */
-  color: rgb(160, 79, 49);
+  text-align: center; 
+  color: var(--secondary-color);
   font-weight: 700;
   text-align: center;
   font-size: clamp(1.5rem, 5vw, 2.5rem);
@@ -148,25 +202,25 @@ p {
 }
 #Experience h3 {
   font-size: clamp(1rem, 2.5vw, 2rem);
-  display: grid; /* 20.add layout for experience links */
+  display: grid; 
   grid-template: repeat(2, 1fr);
   margin-bottom: 0.5rem;
   padding: 0.5rem;
   text-align: left;
-  color: rgb(15, 15, 83);
+  color: var(--primary-color);
 }
 #Experience .booking {
   padding: 0.5rem;
   text-align: left;
-  border: 2px solid rgb(15, 15, 83);
-  background-color: rgba(53, 228, 190, 0.548);
+  border: 2px solid var(--primary-color);
+  background-color: var(--booking-background-color);
   margin-bottom: 1rem;
 }
 #Experience .teach {
   padding: 0.5rem;
   text-align: left;
-  border: 2px solid rgb(15, 15, 83);
-  background-color: rgba(6, 237, 245, 0.548);
+  border: 2px solid var(--primary-color);
+  background-color: var(--teach-background-color);
   margin-bottom: 1rem;
 }
 .duties {
@@ -175,34 +229,33 @@ p {
   margin-bottom: 0.5rem;
 }
 .e-links li {
-  display: grid; /* 20.add layout for experience links */
+  display: grid; 
   grid-template: repeat(3, 1fr);
   margin-bottom: 1rem;
-  border: 3px solid rgb(15, 15, 83);
+  border: 3px solid var(--primary-color);
   padding: 1rem;
   text-align: center;
-  color: rgb(15, 15, 83);
+  color: var(--primary-color);
   list-style-type: none;
   margin-left: 1rem;
   font-style: italic;
   font-weight: 700;
 }
 .e-links li:first-child {
-  background-color: rgba(142, 192, 181, 0.548);
+  background-color: var(--booking-background-color);
 }
 .e-links li:nth-child(2) {
-  background-color: rgba(223, 180, 164, 0.479);
+  background-color: var(--teach-background-color);
 }
 .e-links li:nth-child(3) {
-  background-color: rgba(149, 222, 235, 0.479);
+  background-color: var(--experience-background-color);
 }
 
 /* Contact section styles */
 #Connect {
   padding: 15px;
   justify-content: center;
-  color: navy;
-  /* 9. transform style of connect link */
+  color: var(--primary-color);
   box-shadow:
     0 4px 8px rgba(153, 6, 6, 0.1),
     inset 0 2px 3px rgba(255, 255, 255, 0.4),
@@ -262,7 +315,7 @@ p {
 /* Skills section styles */
 
 #skills-section {
-  border: 3px solid rgb(15, 15, 83);
+  border: 3px solid var(--primary-color);
   padding: 1rem;
 }
 #skills-list {
@@ -272,7 +325,9 @@ p {
   list-style: none;
 }
 .skill {
-  border: 3px solid rgb(15, 15, 83);
+  color: var(--secondary-color);
+  font-weight: 700;
+  border: 3px solid var(--primary-color);
   padding-right: 0.5rem;
   padding-left: 0.5rem;
 }
@@ -280,21 +335,25 @@ p {
 /* Messages form styles*******/
 #messages-form {
   display: grid;
-  max-width: 600px;
-  padding: 0.75rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
   margin: 0 auto;
   gap: 0.75rem;
-  background-color: rgba(250, 244, 201, 0.77);
-  border: 3px solid rgb(15, 15, 83);
+  color: var(--secondary-color);
+  background-color: var(--form-background-color);
+  border: 3px solid var(--primary-color);
   border-radius: 5px;
 }
 #messages-form h2 {
   text-align: center;
   font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: var(--primary-color);
 }
 form {
-  border: 3px solid rgb(15, 15, 83);
-  padding: 1rem;
+  border: 3px solid var(--primary-color);
+  padding: 1.5rem;
+  width: 100%;
+  margin: 1rem auto;
 }
 input,
 textarea {
@@ -302,41 +361,42 @@ textarea {
   width: 100%;
   padding: 0.5%;
   margin: 0.75rem 0;
-  background-color: rgba(128, 194, 221, 0.77);
-  border: 1px solid rgb(15, 15, 83);
+  background-color: var(--form-background-color);
+  border: 1px solid var(--primary-color);
   border-radius: 5px;
 }
 
 #messages-list {
-  border-top: 3px solid rgb(15, 15, 83);
+  border-top: 3px solid var(--primary-color);
   margin-bottom: 1em;
   list-style: none;
 }
 
 button {
   text-align: center;
-  background-color: rgba(138, 216, 224, 0.77);
+  background-color: var(--form-background-color);
   padding: 2px;
-  border: 3px solid rgb(15, 15, 83);
+  border: 3px solid var(--primary-color);
   border-radius: 5px;
   margin-left: 10%;
   margin-top: 1rem;
   margin-bottom: 1em;
+  color: var(--primary-color);
 }
 #messages {
   width: 100%;
-  box-sizing: border-box;
+  box-sizing: border-box; 
   text-align: center;
-  margin-left: auto;
-  margin-right: auto;
+  margin-left: auto; 
+  margin-right: auto;  
   font-size: clamp(1rem, 3vw, 2rem);
   margin-bottom: 1rem;
-  background-color: rgba(250, 244, 201, 0.77);
+  background-color: var(--form-background-color);
   border-radius: 5px;
-  border: 3px solid rgb(15, 15, 83);
+  border: 3px solid var(--primary-color);
 }
 .users-name {
-  color: rgb(15, 15, 83);
+  color: var(--primary-color);
   font-weight: 700;
   font-size: 90%;
 }
@@ -345,12 +405,12 @@ button {
 }
 .users-message {
   font-weight: 500;
-  color: rgb(2, 13, 2);
+  color: var(--primary-color);
 }
 /* Projects section styles******** */
 #Projects {
-  background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb);
-  border: 3px solid rgb(15, 15, 83);
+  background: var(--gradient-background);
+  border: 3px solid var(--primary-color);
   padding: 1rem;
 }
 #project-list {
@@ -360,11 +420,12 @@ button {
   list-style: none;
 }
 .project {
-  background-color: rgba(250, 244, 201, 0.592);
-  border: 3px solid rgb(15, 15, 83);
+  background-color: var(--project-background-color);
+  border: 3px solid var(--primary-color);
   padding: 0.5rem;
 }
 @media (max-width: 768px) {
+  
   .c-link a {
     margin-left: 1rem;
     margin-right: 0%;
