@@ -84,8 +84,10 @@ fetch('https://api.github.com/users/Dana-codeExplorer/repos')
   });
   
   // *****hamburger menu**
-  // const hamburgerMenu = document.querySelector('.hamburger')
-  // const navbar = document.querySelector('.nav')
-  // menubar.addEventListener('click', =>{
-  //   navbar.classList.toggle('show');
-  // })
+  const hamburgerBtn = document.querySelector('.hamburger')
+  const navbar = document.querySelector('.nav')
+  hamburgerBtn.addEventListener('click', () => {
+    const isActive = navbar.classList.toggle('active');
+    hamburgerBtn.setAttribute('aria-expanded', isActive);
+    hamburgerBtn.textContent = isActive ? '❌' : '☰';
+   })
