@@ -19,8 +19,8 @@
   --gradient-background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb);
 }
 .darkmode {
-  --primary-color: #95f2de;
-  --secondary-color:white;
+  --primary-color:white;
+  --secondary-color:#95f2de;
   --background-color: rgb(2, 2, 14);
   --header-background-color:rgb(3, 23, 19);
   --main-background-color: rgb(1, 1, 11);
@@ -359,6 +359,7 @@ p {
 }
 form {
   border: 3px solid var(--primary-color);
+  border-radius: 5px;
   padding: 1.5rem;
   width: 100%;
   margin: 1rem auto;
@@ -366,16 +367,30 @@ form {
 input,
 textarea {
   box-sizing: border-box;
-  width: 100%;
-  padding: 0.5%;
-  margin: 0.75rem 0;
+  width: 95%;
+  color:var(--primary-color);
+  border: 1px solid var(--primary-color);
+  padding:1rem;
+  margin: 1rem;
   background-color: var(--form-background-color);
   border: 1px solid var(--primary-color);
   border-radius: 5px;
 }
-
-#messages-list {
+#messages-container {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:10px;
+  justify-content: center;
   border-top: 3px solid var(--primary-color);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+#messages-list {
+  padding:1rem;
+  border:1px solid var(--primary-color);
+  border-radius: 10px;
+  background-color: var(--form-background-color);
+  text-align: center;
   margin-bottom: 1em;
   list-style: none;
 }
