@@ -15,15 +15,20 @@
   border: 2px solid white;
   border-radius: 5px;
 }
+#search-cat-input {
+  background-color: lightblue;
+  border: 3px solid white;
+}
 .cat-h1 {
   background-color: transparent;
   color: black;
   border: 1px solid white;
+  font-family: 'Delicious Handrawn', cursive;
 }
 .cat-navbar {
-  position:sticky;
+  position: sticky;
   top: 0;
-  Z-index: 1000;
+  z-index: 1000;
   background-color: lightblue;
   display: flex;
   color: rgb(1, 1, 65);
@@ -59,21 +64,20 @@
   gap: 1rem;
   border: 4px solid white;
   border-radius: 5px;
-
 }
 .cat-origin {
   color: navy;
   font-family: Georgia, 'Times New Roman', Times, serif;
   text-align: center;
 }
-.cat-breed{
+.cat-breed {
   border: 3px solid white;
   border-radius: 5px;
   gap: 2em;
   padding: 1em;
   align-items: center;
   margin: 1em;
-} 
+}
 h3 {
   color: black;
   text-align: center;
@@ -105,7 +109,7 @@ img {
 .breedInformationContainer {
   margin: 10px;
 }
-.breedInformationContainer h3{
+.breedInformationContainer h3 {
   margin: 10px;
 }
 .imageContainer {
