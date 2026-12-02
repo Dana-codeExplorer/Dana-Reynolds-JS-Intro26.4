@@ -474,12 +474,19 @@ button {
   list-style: none;
 }
 .project {
+
   background-color: var(--project-background-color);
-  border: 3px solid var(--primary-color);
   padding: 0.5rem;
   color: var(--primary-color);
   text-align: center;
   height:100%;
+  border-radius: 12px; /* Rounds the corners */
+  padding: 1.5rem; /* Gives text room to breathe */
+  border: 1px solid var(--primary-color); /* Adds a border */
+  box-shadow: 0 4px 12px var(--primary-color); /* Adds a subtle shadow */
+  
+  /* Smooth animation for hover effects */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .project:hover {
  color: var(--secondary-color);
