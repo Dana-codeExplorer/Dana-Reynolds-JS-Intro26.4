@@ -400,7 +400,7 @@ textarea {
   border: 1px solid var(--primary-color);
   padding:1rem;
   margin: 1rem;
-  background-color: var(--form-background-color);
+  background-color: var(--main-background-color);
   border: 1px solid var(--primary-color);
   border-radius: 5px;
 }
@@ -427,19 +427,24 @@ textarea {
   padding: 1rem;
   text-align: center;
   list-style: none;
+  border: 3px solid var(--primary-color);
+  background-color: var(--main-background-color);
+  border-radius: 10px;
+  margin:1rem
 }
 .new-message {
   justify-content: center;
   border: 3px solid var(--primary-color);
   padding: 1rem;
   border-radius: 10px;
-  background-color: var(--main-background-color);
+  background-color: var(--form-background-color);
 }
 button {
   text-align: center;
-  background-color: var(--form-background-color);
-  padding: 2px;
+  background-color: var(--main-background-color);
+  padding: 3px;
   border: 3px solid var(--primary-color);
+  font-weight: 700;
   border-radius: 5px;
   margin-left: 10%;
   margin-top: 1rem;

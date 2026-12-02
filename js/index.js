@@ -45,10 +45,6 @@ messageForm.addEventListener('submit', function (event) {
   const usersMessage = event.target.usersMessage.value;
   // console.log(usersMessage);
 
-// ************************************
-  // const messageSection = document.getElementById('messages');
-  // const messageList = messageSection.querySelector('ul#messages-list');
-
   const newMessage = document.createElement('li');
   newMessage.setAttribute('class', 'new-message');
   newMessage.innerHTML = `<a href="mailto:${usersEmail}" class="users-name">${usersName} </a><br><span class="users-message">${usersMessage}</span>`;
