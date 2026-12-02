@@ -121,7 +121,7 @@ h1 {
   text-decoration: none;
   color: var(--primary-color);
   font-size: 1.2rem;
-  font-family: 'Delicious Handrawn', cursive; /* 3.customize font */
+  font-family: 'Delicious Handrawn', cursive; 
   font-weight: 400;
   font-style: normal;
   transition: color 0.3s ease-in-out;
@@ -477,6 +477,7 @@ button {
   grid-auto-rows:1fr;
   gap: 0.5rem;
   list-style: none;
+  font-size: clamp(.75rem, 1.5vw, 2.5em);
 }
 .project {
 

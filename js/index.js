@@ -121,14 +121,19 @@ async function getRepositories(){
       projectLink.setAttribute('href', repositories[i].html_url);
       projectLink.setAttribute('target', '_blank');
       projectLink.setAttribute('rel', 'noopener noreferrer');
+      projectLink.textContent = repositories[i].name
 
       const description = repositories[i].description ? repositories[i].description : 'No description available';
       const pushedDate = repositories[i].pushed_at ? new Date(repositories[i].pushed_at).toLocaleDateString() : 'Unknown date';
       const htmlUrl = repositories[i].html_url ? repositories[i].html_url: 'No url available';
-      project.innerText = `${repositories[i].name} :( pushed${pushedDate})\n Description:${description}\n URL: ${htmlUrl}`;
+
+      const projectInfo = document.createElement('p');
+      projectInfo.textContent = `Date:(${pushedDate})\n Description:${description}\n URL: ${htmlUrl}`;
+      
       // append stuff
-      projectList.appendChild(projectLink);//moves <a> inside <ul>
-      projectLink.appendChild(project); //moves  <li> inside <a>
+      project.appendChild(projectLink); 
+      project.appendChild(projectInfo);
+       projectList.appendChild(project);
     }
   }
   catch(error){
