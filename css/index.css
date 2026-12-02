@@ -85,7 +85,15 @@ h1 {
   border-radius: 10px;
   border: 2px solid var(--primary-color);
   color: var(--primary-color);  
-  font-size: clamp(2rem, 5vw, 3.5rem); 
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+.webDesigner {
+  font-size: clamp(3rem, 5vw, 6rem);
+  font-family:"Fredericka the Great", arial;
+  text-shadow: white 1px 1px 2px, var(--secondary-color) 0 0 25px, var(--secondary-color) 0 0 5px;
+  :hover{
+    color: var(--secondary-color);
+  }
 }
 /* navigation******** */
 .nav {
@@ -139,19 +147,34 @@ main {
   padding-top: 1rem;
   color: var(--primary-color);
 }
-
+.container-box{
+  color: var(--form-background-color);
+  margin-top:0;
+  background-image: url('../images/digital.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.container-box:hover{
+  background-image:none;
+  color: var(--primary-color);
+  
+}
 .reveal-text .arrow-text {
-  font-size: clamp(2.5rem, 2.5vw, 3.5rem);
+  font-size: clamp(3rem, 4vw, 6rem);
   font-weight: 700;
   text-align: center;
-  margin-bottom: 1rem;
-}
+  color:var(--form-background-color);
+  margin-bottom: 1.5rem;
+  }
 
 .reveal-text .unicode-arrow::after {
   content: '➔ ';
-  color: var(--primary-color);
+  color: var(--form-background-color);
   margin-right: 8px;
 }
+.reveal-text .unicode-arrow:hover::after{
+  color:var(--primary-color)
+  }
 
 .image-container {
   display: flex;
@@ -167,6 +190,7 @@ main {
   opacity: 1;
 }
 img {
+  margin-top:0;
   max-width: 50%;
   height: auto;
   margin-left: auto;

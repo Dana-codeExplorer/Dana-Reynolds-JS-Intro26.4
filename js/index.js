@@ -72,11 +72,15 @@ fetch('https://api.github.com/users/Dana-codeExplorer/repos')
     projectList.setAttribute('id', 'project-list');
 
     for (let i = 0; i < repositories.length; i++) {
+      const projectLink = document.createElement('a');
+      projectLink.setAttribute('href', repositories[i].html_url);
+      projectLink.setAttribute('target', '_blank');
+      projectLink.setAttribute('rel', 'noopener noreferrer');
       const project = document.createElement('li');
       project.innerText = repositories[i].name;
-      projectList.appendChild(project);
+      projectLink.appendChild(project); //moves <li> inside <a>
+      projectList.appendChild(projectLink);//moves <a> inside <ul>
       project.setAttribute('class', 'project');
-      console.log(project);
     }
   })
   .catch((error) => {
