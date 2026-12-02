@@ -29,6 +29,11 @@ for (let i = 0; i < skills.length; i++) {
 //new messages section
 const messageForm = document.querySelector('form[name="leave_message"]');
 // console.log(messageForm);
+const messageSection = document.getElementById('messages');
+const messageList = messageSection.querySelector('ul#messages-list');
+
+// hides message box on download-initially
+messageSection.style.display ='none';
 
 messageForm.addEventListener('submit', function (event) {
   event.preventDefault();
@@ -40,10 +45,12 @@ messageForm.addEventListener('submit', function (event) {
   const usersMessage = event.target.usersMessage.value;
   // console.log(usersMessage);
 
-  const messageSection = document.getElementById('messages');
-  const messageList = messageSection.querySelector('ul#messages-list');
+// ************************************
+  // const messageSection = document.getElementById('messages');
+  // const messageList = messageSection.querySelector('ul#messages-list');
 
   const newMessage = document.createElement('li');
+  newMessage.setAttribute('class', 'new-message');
   newMessage.innerHTML = `<a href="mailto:${usersEmail}" class="users-name">${usersName} </a><br><span class="users-message">${usersMessage}</span>`;
 
   // set up edit button
@@ -54,8 +61,8 @@ messageForm.addEventListener('submit', function (event) {
 
   editButton.addEventListener('click', function () {
     const entry = editButton.parentNode;
-    // const link = entry.querySelector('a.users-name');
     const span = entry.querySelector('span.users-message');
+    
     if(editButton.innerText === 'edit'){  
       const input = document.createElement('input');
       input.type = 'text';
@@ -80,12 +87,18 @@ messageForm.addEventListener('submit', function (event) {
   removeButton.addEventListener('click', function () {
     const entry = removeButton.parentNode;
     entry.remove();
+
+    if (messageList.children.length === 0) {
+      messageSection.style.display = 'none';
+    }
   });
   newMessage.appendChild(editButton);
   newMessage.appendChild(removeButton);
   messageList.appendChild(newMessage);
+
+  messageSection.style.display = 'block';
+
   messageForm.reset();
-  newMessage.setAttribute('class', 'new-message');
 });
 
 
