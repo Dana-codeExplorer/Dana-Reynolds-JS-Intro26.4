@@ -57,7 +57,9 @@ messageForm.addEventListener('submit', function (event) {
   newMessage.appendChild(removeButton);
   messageList.appendChild(newMessage);
   messageForm.reset();
+  newMessage.setAttribute('class', 'new-message');
 });
+  
 
 // Projects section**********//
 

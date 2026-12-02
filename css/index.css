@@ -9,7 +9,7 @@
   --primary-color: rgb(16, 16, 87);
   --secondary-color: rgb(160, 79, 49);
   --background-color: rgba(127, 255, 227, 0.038);
-  --header-background-color: rgba(127, 255, 227, 0.936);
+  --header-background-color: rgb(127, 255, 227);
   --main-background-color: rgba(127, 255, 227, 0.846);
   --booking-background-color: rgba(53, 228, 190, 0.548);
   --teach-background-color: rgba(6, 237, 245, 0.548);
@@ -390,6 +390,7 @@ form {
 }
 input,
 textarea {
+  font-size: 1rem;
   box-sizing: border-box;
   width: 95%;
   color:var(--primary-color);
@@ -401,36 +402,12 @@ textarea {
   border-radius: 5px;
 }
 #messages-container {
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
-  gap:10px;
-  justify-content: center;
-  border-top: 3px solid var(--primary-color);
-  padding: 1rem;
-  margin-bottom: 1rem;
+  display: grid;
+   
 }
-#messages-list {
-  padding:1rem;
-  border:1px solid var(--primary-color);
-  border-radius: 10px;
-  background-color: var(--form-background-color);
-  text-align: center;
-  margin-bottom: 1em;
-  list-style: none;
-}
-
-button {
-  text-align: center;
-  background-color: var(--form-background-color);
-  padding: 2px;
-  border: 3px solid var(--primary-color);
-  border-radius: 5px;
-  margin-left: 10%;
-  margin-top: 1rem;
-  margin-bottom: 1em;
-  color: var(--primary-color);
-}
-#messages {
+/* Messages section styles */
+/* section */
+#messages {     
   width: 100%;
   box-sizing: border-box; 
   text-align: center;
@@ -442,6 +419,34 @@ button {
   border-radius: 5px;
   border: 3px solid var(--primary-color);
 }
+/* ul */
+#messages-list {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 5px;
+  padding: 1rem;
+  text-align: center;
+  list-style: none;
+}
+.new-message {
+  justify-content: center;
+  border: 3px solid var(--primary-color);
+  padding: 1rem;
+  border-radius: 10px;
+  background-color: var(--main-background-color);
+}
+button {
+  text-align: center;
+  background-color: var(--form-background-color);
+  padding: 2px;
+  border: 3px solid var(--primary-color);
+  border-radius: 5px;
+  margin-left: 10%;
+  margin-top: 1rem;
+  margin-bottom: 1em;
+  color: var(--primary-color);
+}
+
 .users-name {
   color: var(--primary-color);
   font-weight: 700;
