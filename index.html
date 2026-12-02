@@ -225,7 +225,6 @@
       <!-- Messages form section -->
       <section id="messages-form">
         <h2>Leave a Message</h2>
-
         <form name="leave_message">
           <fieldset>
             <legend>Leave a Message:</legend>
@@ -248,11 +247,14 @@
             />
             <br />
             <label for="usersMessage">Message:</label>
-
-            <textarea id="usersMessage" name="usersMessage" required></textarea>
+            <textarea 
+              id="usersMessage"
+              name="usersMessage"
+              required>
+            </textarea>
             <br />
             <div class="button-container">
-              <button type="submit">Submit</button>
+              <button type="submit" id='submit-btn'>Submit</button>
             </div>
           </fieldset>
         </form>

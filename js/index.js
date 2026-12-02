@@ -28,41 +28,68 @@ for (let i = 0; i < skills.length; i++) {
 
 //new messages section
 const messageForm = document.querySelector('form[name="leave_message"]');
-console.log(messageForm);
+// console.log(messageForm);
 
 messageForm.addEventListener('submit', function (event) {
   event.preventDefault();
+
   const usersName = event.target.usersName.value;
-  console.log(usersName);
+  // console.log(usersName);
   const usersEmail = event.target.usersEmail.value;
-  console.log(usersEmail);
+  //console.log(usersEmail);
   const usersMessage = event.target.usersMessage.value;
-  console.log(usersMessage);
+  // console.log(usersMessage);
+
   const messageSection = document.getElementById('messages');
   const messageList = messageSection.querySelector('ul#messages-list');
 
   const newMessage = document.createElement('li');
-
   newMessage.innerHTML = `<a href="mailto:${usersEmail}" class="users-name">${usersName} </a><br><span class="users-message">${usersMessage}</span>`;
 
+  // set up edit button
+  const editButton = document.createElement('button');
+  editButton.innerText = 'edit';
+  editButton.setAttribute('type', 'button');
+  editButton.setAttribute('class', 'button');
+
+  editButton.addEventListener('click', function () {
+    const entry = editButton.parentNode;
+    // const link = entry.querySelector('a.users-name');
+    const span = entry.querySelector('span.users-message');
+    if(editButton.innerText === 'edit'){  
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = span.innerText;
+      entry.replaceChild(input, span);
+      editButton.innerText = 'save';
+    }else{
+      const input = entry.querySelector('input');
+      const newSpan = document.createElement('span');
+      newSpan.setAttribute('class', 'users-message');
+      newSpan.innerText = input.value;
+      entry.replaceChild(newSpan, input);
+      editButton.innerText = 'edit';
+    }
+  });
+    // set up remove button
   const removeButton = document.createElement('button');
   removeButton.innerText = 'remove';
   removeButton.setAttribute('type', 'button');
   removeButton.setAttribute('class', 'button');
-
+  
   removeButton.addEventListener('click', function () {
     const entry = removeButton.parentNode;
     entry.remove();
   });
+  newMessage.appendChild(editButton);
   newMessage.appendChild(removeButton);
   messageList.appendChild(newMessage);
   messageForm.reset();
   newMessage.setAttribute('class', 'new-message');
 });
-  
+
 
 // Projects section**********//
-
 async function getRepositories(){
   try{
     const url = 'https://api.github.com/users/Dana-codeExplorer/repos';
@@ -102,8 +129,6 @@ async function getRepositories(){
 getRepositories();
   
   
-
-    
   // *****hamburger menu**
   const hamburgerBtn = document.querySelector('.hamburger')
   const navbar = document.querySelector('.nav')
