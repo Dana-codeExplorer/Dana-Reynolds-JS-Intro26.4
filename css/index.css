@@ -7,7 +7,7 @@
 }
 :root {
   --primary-color: rgb(16, 16, 87);
-  --secondary-color: rgb(160, 79, 49);
+  --secondary-color: rgb(187, 56, 8);
   --background-color: rgba(127, 255, 227, 0.038);
   --header-background-color: rgb(127, 255, 227);
   --main-background-color: rgba(127, 255, 227, 0.846);
@@ -380,6 +380,7 @@ p {
   text-align: center;
   font-size: clamp(1.5rem, 5vw, 2.5rem);
   color: var(--primary-color);
+  
 }
 form {
   border: 3px solid var(--primary-color);
@@ -387,10 +388,13 @@ form {
   padding: 1.5rem;
   width: 100%;
   margin: 1rem auto;
+  font-weight: 900;
+  font-size: clamp(.5rem, 1.2vw, 2rem);
 }
 input,
 textarea {
   font-size: 1rem;
+
   box-sizing: border-box;
   width: 95%;
   color:var(--primary-color);
@@ -475,6 +479,11 @@ button {
   background-color: var(--project-background-color);
   border: 3px solid var(--primary-color);
   padding: 0.5rem;
+  color: var(--primary-color);
+  text-align: center;
+}
+.project:hover {
+ color: var(--secondary-color);
 }
 
 @media (max-width: 768px) {
