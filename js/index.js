@@ -63,32 +63,47 @@ messageForm.addEventListener('submit', function (event) {
 
 // Projects section**********//
 
-fetch('https://api.github.com/users/Dana-codeExplorer/repos')
-  .then((response) => response.json())
-  .then((data) => {
-    const repositories = data;
-    console.log(repositories);
+async function getRepositories(){
+  try{
+    const url = 'https://api.github.com/users/Dana-codeExplorer/repos';
+    const response = await fetch(url);
 
+    if (!response.ok) {
+      throw new Error('Failed to fetch repositories');
+    }
+    const repositories = await response.json();
     const projectSection = document.getElementById('Projects');
     const projectList = projectSection.querySelector('ul');
     projectList.setAttribute('id', 'project-list');
 
     for (let i = 0; i < repositories.length; i++) {
+      // create <li> tag
+      const project = document.createElement('li');
+      project.setAttribute('class', 'project');
+    //  create <a> tag
       const projectLink = document.createElement('a');
       projectLink.setAttribute('href', repositories[i].html_url);
       projectLink.setAttribute('target', '_blank');
       projectLink.setAttribute('rel', 'noopener noreferrer');
-      const project = document.createElement('li');
-      project.innerText = repositories[i].name;
-      projectLink.appendChild(project); //moves <li> inside <a>
+
+      const description = repositories[i].description ? repositories[i].description : 'No description available';
+      const pushedDate = repositories[i].pushed_at ? new Date(repositories[i].pushed_at).toLocaleDateString() : 'Unknown date';
+      const htmlUrl = repositories[i].html_url ? repositories[i].html_url: 'No url available';
+      project.innerText = `${repositories[i].name} - Description:${description}( pushed${pushedDate}) URL: ${htmlUrl}`;
+      // append stuff
       projectList.appendChild(projectLink);//moves <a> inside <ul>
-      project.setAttribute('class', 'project');
+      projectLink.appendChild(project); //moves  <li> inside <a>
     }
-  })
-  .catch((error) => {
+  }
+  catch(error){
     console.error('Fetch error', error);
-  });
+  }
+}
+getRepositories();
   
+  
+
+    
   // *****hamburger menu**
   const hamburgerBtn = document.querySelector('.hamburger')
   const navbar = document.querySelector('.nav')
