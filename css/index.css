@@ -88,6 +88,7 @@ h1 {
   font-size: clamp(2rem, 5vw, 3.5rem);
 }
 .webDesigner {
+  margin-left:2%;
   font-size: clamp(3rem, 5vw, 6rem);
   font-family:"Fredericka the Great", arial;
   text-shadow: white 1px 1px 2px, var(--secondary-color) 0 0 25px, var(--secondary-color) 0 0 5px;
@@ -160,6 +161,7 @@ main {
   
 }
 .reveal-text .arrow-text {
+  
   font-size: clamp(3rem, 4vw, 6rem);
   font-weight: 700;
   text-align: center;
