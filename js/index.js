@@ -5,7 +5,9 @@ const copyright = document.createElement('p');
 const name = 'Dana Reynolds';
 copyright.innerHTML = `&copy; ${thisYear} ${name} Portfolio. All rights reserved.`;
 footer.style.color = 'var(--primary-color)';
+footer.style.padding = '1.5rem';
 footer.appendChild(copyright);
+footer.style.textAlign = 'center';
 const scriptTag = document.querySelector("script[src='js/index.js']");
 scriptTag.before(footer);
 
