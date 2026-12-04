@@ -3,6 +3,8 @@ const api_key =
   'live_CJbvF8faSwrg8I7EMl0j2VfukMaE3mpjRo66nJYWc3I6NIKS5tD8KoLiwJtn9mNZ';
 
 async function getCatBreeds() {
+  breedsContainer.innerHTML = document.querySelector('#cat-breeds');
+  breedsContainer.innerHTML = '<div class="spinner"></div>';
   try {
     const url = 'https://api.thecatapi.com/v1/breeds';
     const response = await fetch(url, {
@@ -13,35 +15,39 @@ async function getCatBreeds() {
     if (!response.ok) {
       throw new Error('Failed to fetch cat breeds');
     }
-    const data = await response.json();
-    const breeds = data;
-    const breedsContainer = document.querySelector('#cat-breeds');
+    const breeds = await response.json();
     breedsContainer.innerHTML = '';
+
     breeds.forEach((breed) => {
       const breedElement = document.createElement('div');
       breedElement.setAttribute('class', 'cat-breed');
+
       const nameElement = document.createElement('h3');
       nameElement.textContent = breed.name;
-      const originElement = document.createElement('p');
       breedElement.appendChild(nameElement);
+
+      const originElement = document.createElement('p');
       originElement.textContent = breed.origin;
       originElement.setAttribute('class', 'cat-origin');
       breedElement.appendChild(originElement);
+
       if (breed.image && breed.image.url) {
         const imgElement = document.createElement('img');
         imgElement.src = breed.image.url;
         imgElement.alt = breed.name;
-        imgElement.width = 200; // Optional: keeps images a manageable size
+        imgElement.setAttribute('class', 'cat-image');
         breedElement.appendChild(imgElement);
       }
       breedsContainer.appendChild(breedElement);
     });
   } catch (error) {
     console.error('Error breed fetch:', error);
+    breedsContainer.innerHTML = `<p>Failed to fetch cat breeds: ${error.message}</p>`;
   }
 }
 const clearBtn = document.querySelector('#clear-breeds-btn');
 const breedsContainer = document.querySelector('#cat-breeds');
+
 clearBtn.addEventListener('click', () => {
   breedsContainer.innerHTML = '';
 });

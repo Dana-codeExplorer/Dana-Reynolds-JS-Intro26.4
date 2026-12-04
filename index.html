@@ -5,6 +5,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Dana Reynolds's Portfolio 2026" />
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Butterfly+Kids&family=Cabin:ital,wght@0,400..700;1,400..700&family=Fascinate&family=Fascinate+Inline&family=Fredericka+the+Great&family=Homemade+Apple&family=Inconsolata:wght@200..900&family=Yatra+One&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,9 +22,16 @@
     />
   </head>
   <body>
-    <header class="header-container">
+    <button id="dark-mode-toggle" aria-label='darkmode toggle' aria-expanded='false'>
+        <img src="./images/dark_mode_24dp_EFEFEF_FILL1_wght400_GRAD0_opsz24.svg" alt="moon icon" width="30" height="30" />
+        <img src="./images/light_mode_24dp_EFEFEF_FILL1_wght400_GRAD0_opsz24.svg" alt="sun icon" width="30" height="30" />
+    </button>
+    <header class="header-container" role='header'>
       <h1>Dana A. Reynolds</h1>
-      <nav class="nav">
+      <button class='hamburger' id='hamburger-btn' aria-label ='toggle menu'aria-expanded='false'>
+        ☰
+      </button>
+      <nav class="nav" role='navigation'>
         <ul class="navbar-link">
           <li class="nav-item">
             <a
@@ -99,18 +109,23 @@
       </nav>
     </header>
 
-    <main>
-      <div class="image-container">
-        <p class="unicode-arrow">
-          Welcome to <span style="color: rgb(160, 79, 49)">my</span> portfolio
-        </p>
-        <img
-          class="reveal-image fluid-img"
-          src="./images/headshot.jpg"
-          alt="an image of Dana Reynolds"
-          width="220"
-          height="300"
-        />
+    <main role='main'>
+      <div class="container-box">
+        <div class="reveal-text">
+          <p class="unicode-arrow">
+            👍   Welcome to <span style="color: rgb(160, 79, 49)">my</span> Portfolio
+          </p>
+          <h2 class='webDesigner'>Web Designer</h2>
+        </div>
+        <div class="image-container">
+          <img
+            class="reveal-image fluid-img"
+            src="./images/headshot.jpg"
+            alt="an image of Dana Reynolds"
+            width="220"
+            height="300"
+          />
+        </div>
       </div>
       <section id="About">
         <h2>About</h2>
@@ -210,7 +225,6 @@
       <!-- Messages form section -->
       <section id="messages-form">
         <h2>Leave a Message</h2>
-
         <form name="leave_message">
           <fieldset>
             <legend>Leave a Message:</legend>
@@ -233,11 +247,14 @@
             />
             <br />
             <label for="usersMessage">Message:</label>
-
-            <textarea id="usersMessage" name="usersMessage" required></textarea>
+            <textarea 
+              id="usersMessage"
+              name="usersMessage"
+              required>
+            </textarea>
             <br />
             <div class="button-container">
-              <button type="submit">Submit</button>
+              <button type="submit" id='submit-btn'>Submit</button>
             </div>
           </fieldset>
         </form>
@@ -246,9 +263,13 @@
       <!-- Messages section -->
       <section id="messages">
         <h2>Messages</h2>
-        <ul id="messages-list"></ul>
+        <div id="messages-container">
+          <ul id="messages-list"></ul>
+        </div>
       </section>
     </main>
+    <script src="js/darkmode.js" defer></script>
     <script src="js/index.js"></script>
+    
   </body>
 </html>
